@@ -20,9 +20,10 @@ function pilotesEtVillesDepart() {
 // Les vols au départ d'Oslo allant à Paris et décollant avant 18 heures.
 // Retourne les vols entiers.
 function volsOsloParis() {
-    return vols.filter((vol) => vol.villeDep === "Oslo" && vol.villeAr === "Paris" && vol.heureDep < 18);
+    return vols.filter((vol) => 
+        vol.villeDep === "Oslo" && vol.villeAr === "Paris" && vol.heureDep < 18
+    );
 }
-
 
 // ---------- Partie 2 — Jointures et calculs ----------
 
@@ -30,12 +31,15 @@ function volsOsloParis() {
 // trouverPilote(3) retourne l'objet du pilote numéro 3.
 // trouverAvion(4) retourne l'objet de l'avion numéro 4.
 function trouverPilote(numPil) {
-
+    return pilotes.find((pilote) => pilote.numPil === numPil);
 }
 
 function trouverAvion(numAvion) {
+    return avions.find((avion) => avion.numAvion === numAvion);
 
 }
+console.log(trouverPilote(3)) // resultat = {numPil: 3, nomPil: "Bidal", adresse: "Toulouse", salaire: 950}
+console.log(trouverAvion(4)) // resultat = {numAvion: 4, nomAvion: "Concorde", capacite: 120, loc: "Moscou"}
 
 
 // TODO 4 — Question 3
