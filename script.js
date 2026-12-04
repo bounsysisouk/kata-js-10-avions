@@ -123,6 +123,38 @@ function capaciteParPilote() {
     })
 }
 
+//Question 9  
+//les pilotes qui n'ont fait aucun vol.
+function pilotesSansVol() {
+    return pilotes.filter((pilote) => !vols.some((vol) => vol.numPil === pilote.numPil))
+}
+
+//Question 10 
+// les vols qui partent de la ville où habite leur pilote
+function volsDepuisChezSoi() {
+    return vols.filter((vol) => vol.villeDep === trouverPilote(vol.numPil).adresse);
+}
+//Question 11 
+//le pilote qui a la plus longue durée totale de vol. 
+// Construis-la pas à pas, comme en SQL : 
+// la durée de chaque vol, puis la somme par pilote, 
+// puis le plus grand. Attendu : Ferrero, 22 heures.
+function piloteLePlusLongTemps() {
+    let meilleur = null
+    let meilleurTotal = -1
+    for (const pilote of pilotes) {
+        let total = 0
+        for (const vol of vols) {
+            if (vol.numPil === pilote.numPil) total += dureeVol(vol);
+        }
+        if (total > meilleurTotal) {
+            meilleurTotal = total;
+            meilleur = pilote
+        }
+    }
+return { nomPil: meilleur.nomPil, total: meilleurTotal };
+}
+
 
 // ---------- Affichages (ne pas modifier) ----------
 
@@ -154,7 +186,7 @@ console.log("Question 9")
 console.table(pilotesSansVol())
 
 console.log("Question 10")
-console.table(volDepuisChezSoi())
+console.table(volsDepuisChezSoi())
 
 console.log("Question 11")
 console.table(piloteLePlusLongTemps())
@@ -162,9 +194,27 @@ console.table(piloteLePlusLongTemps())
 
 
 
-// =====================================================
+/* =====================================================
 // Questions de recul (réponds en commentaire ici)
 // 1.
+Non, on ne le perd pas. En JS, on ne pars pas des vols pour "remonter"
+vers les avions, on pars directement du tableau "avions" : pour chaque
+avion, on filtre les vols qui le concernent. Un avion sans
+vol donne donc naturellement un tableau filtré vide, dont .length vaut 0.
+Le "LEFT JOIN" est en quelque sorte implicite : la boucle sur "avions"
+est la table de gauche, et le .filter() est la jointure (éventuellement
+vide). C'est plus direct qu'en SQL, où il faut penser à LEFT JOIN pour
+ne pas perdre les lignes orphelines.
 // 2.
+Plus simple en SQL : la Q5 (nombreDeVolsParPilote) et la Q7
+(nombreDeVolsParAvion). Un simple GROUP BY ... COUNT(*) suffit
+
+Plus simple en JS : la Q10 (volsDepuisChezSoi) et la Q11
+(piloteLePlusLongTemps). En SQL, la Q11 demande une sous-requête avec
+ SUM + GROUP BY + MAX, ce qui est vite lourd à lire.
 // 3.
-// =====================================================
+Avec 9 vols c'est négligeable. Avec 1 000 000 de vols et, disons,
+10 000 avions et 5 000 pilotes, on parle de ~10^10 opérations : plusieurs
+minutes, voire plusieurs heures.
+
+// ======================================================*/
