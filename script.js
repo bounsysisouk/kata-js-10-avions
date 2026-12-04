@@ -75,7 +75,7 @@ return total / versParis.length
 // Retourne un tableau d'objets { nomPil, nbVols }.
 function nombreDeVolsParPilote() {
     return pilotes.map((pilote) => {
-        const volsDuPilote = vols.filter((vol) => vol.numPil === pilote.numpil);
+        const volsDuPilote = vols.filter((vol) => vol.numPil === pilote.numPil);
         return { nomPil: pilote.nomPil, nbvols: volsDuPilote.length }  
     });
 
