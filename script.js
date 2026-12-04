@@ -66,7 +66,7 @@ function dureeMoyenneVersParis() {
     versParis.forEach((vol) => {
         total += dureeVol(vol)
     });
-return total / versParis.length
+    return total / versParis.length
 }
 
 
@@ -76,7 +76,7 @@ return total / versParis.length
 function nombreDeVolsParPilote() {
     return pilotes.map((pilote) => {
         const volsDuPilote = vols.filter((vol) => vol.numPil === pilote.numPil);
-        return { nomPil: pilote.nomPil, nbvols: volsDuPilote.length }  
+        return { nomPil: pilote.nomPil, nbvols: volsDuPilote.length }
     });
 
 }
@@ -86,7 +86,15 @@ function nombreDeVolsParPilote() {
 // Le nom des pilotes qui ont volé sur un avion localisé à Paris,
 // chaque nom une seule fois. Retourne un tableau de noms.
 function pilotesAvionsDeParis() {
-
+    const noms = [];
+    vols.forEach((vol) => {
+        const avion = trouverAvion(vol.numAvion);
+        if (avion.loc === "Paris") {
+            const nom = trouverPilote(vol.numPil).nomPil;
+            if (!noms.includes(nom)) noms.push(nom);
+        }
+    });
+    return noms
 }
 
 
