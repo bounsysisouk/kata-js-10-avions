@@ -103,7 +103,24 @@ function pilotesAvionsDeParis() {
 // y compris les avions qui n'ont fait aucun vol.
 // Retourne un tableau d'objets { nomAvion, nbVols }.
 function nombreDeVolsParAvion() {
+    return avions.map((avion) => {
+        const volDeLavion = vols.filter((vol) => vol.numAvion === avion.numAvion);
+        return { nomAvion: avion.nomAvion, nbVols: volDeLavion.length };
+    });
+}
 
+/*============================================================
+             POUR ALLER PLUS LOIN
+=============================================================*/
+// Question 8
+// Pour chaque pilote, la somme des capacités des avions de ses vols. 
+function capaciteParPilote() {
+    return pilotes.map((pilote) => {
+        let capacite = 0;
+        vols.filter((vol) => vol.numPil === pilote.numPil)
+            .forEach((vol) => { capacite += trouverAvion(vol.numAvion).capacite; });
+        return { nomPil: pilote.nomPil, capacite };
+    })
 }
 
 
@@ -129,6 +146,20 @@ console.table(pilotesAvionsDeParis())
 
 console.log("Question 7")
 console.table(nombreDeVolsParAvion())
+
+console.log("Question 8")
+console.table(capaciteParPilote())
+
+console.log("Question 9")
+console.table(pilotesSansVol())
+
+console.log("Question 10")
+console.table(volDepuisChezSoi())
+
+console.log("Question 11")
+console.table(piloteLePlusLongTemps())
+
+
 
 
 // =====================================================
