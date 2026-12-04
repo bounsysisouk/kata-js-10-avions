@@ -103,7 +103,19 @@ function pilotesAvionsDeParis() {
 // y compris les avions qui n'ont fait aucun vol.
 // Retourne un tableau d'objets { nomAvion, nbVols }.
 function nombreDeVolsParAvion() {
+    return avions.map((avion) => {
+        const volDeLavion = vols.filter((vol) => vol.numAvion === avion.numAvion);
+        return { nomAvion: avion.nomAvion, nbVols: volDeLavion.length };
+    });
+}
 
+/*============================================================
+             POUR ALLER PLUS LOIN
+=============================================================*/
+
+// pour chaque pilote, la somme des capacités des avions de ses vols. 
+function capaciteParPilote() {
+    
 }
 
 
