@@ -56,11 +56,17 @@ function villesDepartPilotesNice() {
 // a. dureeVol(vol) retourne la durée d'un vol, en heures.
 // b. dureeMoyenneVersParis() retourne le temps moyen d'un vol à destination de Paris.
 function dureeVol(vol) {
+    return vol.heureAr - vol.heureDep;
 
 }
 
 function dureeMoyenneVersParis() {
-
+    const versParis = vols.filter((vol) => vol.villeAr === "Paris");
+    let total = 0;
+    versParis.forEach((vol) => {
+        total += dureeVol(vol)
+    });
+return total / versParis.length
 }
 
 
