@@ -20,7 +20,7 @@ function pilotesEtVillesDepart() {
 // Les vols au départ d'Oslo allant à Paris et décollant avant 18 heures.
 // Retourne les vols entiers.
 function volsOsloParis() {
-    return vols.filter((vol) => 
+    return vols.filter((vol) =>
         vol.villeDep === "Oslo" && vol.villeAr === "Paris" && vol.heureDep < 18
     );
 }
@@ -46,7 +46,9 @@ console.log(trouverAvion(4)) // resultat = {numAvion: 4, nomAvion: "Concorde", c
 // Les villes de départ des vols des pilotes habitant à Nice.
 // Retourne un tableau de villes.
 function villesDepartPilotesNice() {
-
+    return vols
+        .filter((vol) => trouverPilote(vol.numPil).adresse === "Nice")
+        .map((vol) => vol.villeDep);
 }
 
 
